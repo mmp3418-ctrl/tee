@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>رواسي المميزة | للتفتيش والمطابقة</title>
+  <!-- خطوط عربية أنيقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- فونت أوسوم للأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #C9A84C;
+      --deep-blue: #1A3A5C;
+      --gray: #4A4A4A;
+      --light-gray: #f5f5f5;
+      --white: #ffffff;
+      --dark-bg: #0f2a40;
+      --text-on-dark: #e0e0e0;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+      --transition: all 0.3s ease;
+      --border-radius: 16px;
+      --section-padding: 80px 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--white);
+      color: var(--gray);
+      line-height: 1.7;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: var(--deep-blue);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    /* ========== مكان الشعار ========== */
+    .logo-image {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: contain;
+      background-color: #f0f0f0; /* لون مؤقت لحين وضع الشعار */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #999;
+      border: 1px dashed #ccc;
+      /* استبدل الخلفية بالصورة الفعلية */
+      /* background: url('شعارك.png') center/contain no-repeat; */
+    }
+
+    .logo-text {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--deep-blue);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--deep-blue);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 40px;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: var(--deep-blue);
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      color: var(--deep-blue);
+      cursor: pointer;
+    }
+
+    /* الأزرار */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+      background-color: transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep-blue);
+      box-shadow: 0 6px 18px rgba(201,168,76,0.4);
+    }
+
+    .btn-primary:hover {
+      background: #dbb053;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(201,168,76,0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--deep-blue);
+    }
+
+    /* هيرو */
+    .hero {
+      background: linear-gradient(135deg, #0f2a40 0%, #1A3A5C 70%);
+      color: var(--white);
+      padding: 100px 0 90px;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 70px;
+      border-bottom-right-radius: 70px;
+      margin-bottom: -30px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1 1 450px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: var(--gold);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-image {
+      flex: 1 1 350px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 30px;
+      border: 1px solid rgba(201,168,76,0.3);
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .hero-card i {
+      font-size: 4rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero-card h3 {
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    /* الأقسام العامة */
+    section {
+      padding: var(--section-padding);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--deep-blue);
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: var(--gold);
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    /* من نحن */
+    .about {
+      background-color: var(--white);
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .about-image {
+      flex: 1 1 350px;
+      background: linear-gradient(145deg, var(--deep-blue), #0f2a40);
+      border-radius: 32px;
+      padding: 30px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .feature-item i {
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    /* الخدمات */
+    .services {
+      background-color: #f9fafc;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      background: rgba(201,168,76,0.12);
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    /* تواصل معنا */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-wrapper {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-info {
+      flex: 1 1 400px;
+      max-width: 500px;
+      background: var(--deep-blue);
+      color: white;
+      border-radius: var(--border-radius);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .contact-info h3 {
+      color: var(--gold);
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    .info-item i {
+      font-size: 1.4rem;
+      color: var(--gold);
+      width: 30px;
+    }
+
+    .contact-action {
+      margin-top: 30px;
+    }
+
+    /* الفوتر */
+    .footer {
+      background: #0a1a2b;
+      color: #ccc;
+      padding: 40px 0 20px;
+      font-size: 0.95rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer h4 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      color: #888;
+    }
+
+    /* تجاوب الهواتف */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        margin-top: 0;
+      }
+
+      .nav-links.show {
+        max-height: 500px;
+        margin-top: 16px;
+      }
+
+      .hero {
+        padding: 60px 0 50px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .about-image {
+        margin-top: 20px;
+      }
+      
+      .contact-info {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .logo-text {
+        font-size: 1.3rem;
+      }
+
+      .hero-content h1 {
+        font-size: 1.7rem;
+      }
+      
+      .info-item {
+        flex-direction: column;
+        gap: 8px;
+      }
+    /* جعل الأيقونة مربعة */
+.logo-icon {
+    border-radius: 4px !important; /* كانت 14px، الآن مربعة */
+}
+
+/* جعل الشعار والصورة بالعرض (أفقي) */
+.logo {
+    flex-direction: row; /* ترتيب أفقي */
+    gap: 10px;
+}
+
+/* إذا حاب تغير اتجاه العناصر داخل اللوجو */
+.logo img,
+.logo-image {
+    border-radius: 4px !important; /* الصورة مربعة */
+    order: -1; /* تخلي الصورة تظهر أول شي */
+}
+
+/* الأيقونة تظهر بعد الصورة */
+.logo-icon {
+    order: 0;
+}
+
+/* النص يظهر في النهاية */
+.logo-text {
+    order: 1;
+}
+    }
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <!-- ========== ضع شعارك هنا ========== -->
+        <!-- استبدل المحتوى المؤقت بصورتك: <img src="logo.png" alt="شعار رواسي المميزة" class="logo-image"> -->
+        <img src="WhatsApp Image 2026-06-20 at 3.28.41 PM.jpeg" alt="شعار رواسي المميزة" class="logo-image">
+        <!-- ================================= -->
+        <div class="logo-text">رواسي <span>المميزة</span></div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- الرئيسية -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <h1>دقة وامتثال <span>لأعلى المعايير</span></h1>
+          <p>شركة رواسي المميزة للتفتيش والمطابقة – شريكك الموثوق لضمان الجودة والسلامة والامتثال في جميع مشاريعك.</p>
+          <a href="#services" class="btn btn-primary"><i class="fas fa-search"></i> اكتشف خدماتنا</a>
+        </div>
+        <div class="hero-image">
+          <div class="hero-card">
+            <i class="fas fa-clipboard-check"></i>
+            <h3>تفتيش · تدقيق · مطابقة</h3>
+            <p style="color: #ddd; margin-top: 8px;">معتمدة وفق أعلى المواصفات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- من نحن -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>من نحن</h2>
+          <p>رواسي المميزة شركة رائدة في مجال التفتيش وفحص المطابقة وتقديم الحلول الهندسية المتكاملة.</p>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <p>نحن فريق من الخبراء والمتخصصين في مجالات التفتيش الهندسي والصناعي، نضمن لعملائنا أعلى مستويات الجودة والمطابقة للمواصفات القياسية الدولية.</p>
+            <p>نمتلك خبرة واسعة تمتد لأكثر من 15 عامًا في تقديم خدمات الفحص والتدقيق لأنواع متعددة من المشاريع الحيوية، ونفخر بكوننا الخيار الأول للعديد من الجهات الحكومية والخاصة.</p>
+            <a href="#contact" class="btn btn-outline" style="margin-top: 10px;"><i class="fas fa-phone"></i> تواصل معنا</a>
+          </div>
+          <div class="about-image">
+            <div class="feature-item"><i class="fas fa-certificate"></i> اعتماد دولي واحترافية</div>
+            <div class="feature-item"><i class="fas fa-shield-alt"></i> فحص دقيق ومطابقة شاملة</div>
+            <div class="feature-item"><i class="fas fa-chart-line"></i> تقارير مفصلة وشفافة</div>
+            <div class="feature-item"><i class="fas fa-users"></i> فريق عمل مؤهل ومتخصص</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>خدماتنا</h2>
+          <p>مجموعة متكاملة من حلول التفتيش والمطابقة المصممة خصيصًا لتلبية احتياجاتك.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-search-location"></i></div>
+            <h3>التفتيش الهندسي</h3>
+            <p>فحص المنشآت والمعدات والتأكد من سلامتها ومطابقتها للمواصفات الفنية.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-balance-scale"></i></div>
+            <h3>مطابقة المواصفات</h3>
+            <p>تدقيق المنتجات والأنظمة وفق المعايير الدولية مثل ISO و SASO.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+            <h3>الفحص الظاهري</h3>
+            <p>إعداد تقارير فنية متكاملة وتقييم حالة الأصول والممتلكات.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+            <h3>سلامة المواقع</h3>
+            <p>تدقيق إجراءات السلامة المهنية وضمان بيئة عمل آمنة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- اتصل بنا -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>اتصل بنا</h2>
+          <p>يسعدنا تواصلكم للاستفسار أو طلب خدمة.</p>
+        </div>
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h3>معلومات التواصل</h3>
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> طرابلس - جنزور المعاقين</div>
+            <div class="info-item"><i class="fas fa-phone"></i>0917270000</div>
+         
+            <div style="margin: 20px 0; color: #ccc;">
+      
+            </div>
+            <div class="contact-action">
+              <a href="tel:+218917270000" class="btn btn-primary"><i class="fas fa-phone-alt"></i> اتصل الآن</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>رواسي المميزة</h4>
+          <p>للتفتيش والمطابقة</p>
+          <p style="margin-top: 8px;">شريك الجودة الأول</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <a href="#home">الرئيسية</a>
+          <a href="#about">من نحن</a>
+          <a href="#services">الخدمات</a>
+          <a href="#contact">اتصل بنا</a>
+        </div>
+        <div>
+         
+          
+        </div>
+      </div>
+      <div class="copyright">
+        © 2025 رواسي المميزة للتفتيش والمطابقة. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // تفعيل قائمة الجوال
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    // إغلاق القائمة عند الضغط على رابط
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        // تحديث النشط
+        navLinks.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
